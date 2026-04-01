@@ -167,6 +167,18 @@ export function UploadForm({
         />
 
         <label className="block space-y-1">
+          <span className="text-sm font-semibold text-slate-700">Template Style</span>
+          <select
+            value={data.variant}
+            onChange={(event) => onFieldChange('variant', event.target.value as any)}
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="standard">Standard (heading + subheading)</option>
+            <option value="noSubheading">No subheading (below photo removed)</option>
+          </select>
+        </label>
+
+        <label className="block space-y-1">
           <span className="text-sm font-semibold text-slate-700">News Heading (Top)</span>
           <textarea
             value={data.heading}
@@ -180,22 +192,28 @@ export function UploadForm({
           {errors.heading ? <p className="text-xs font-medium text-red-600">{errors.heading}</p> : null}
         </label>
 
-        <label className="block space-y-1">
-          <div className="flex items-center justify-between text-sm font-semibold text-slate-700">
-            <span>Subheading (Below Photo)</span>
-            <span className={`${captionWordCount > 30 ? 'text-red-600' : 'text-slate-500'}`}>{captionWordCount}/30 words</span>
-          </div>
-          <textarea
-            value={data.caption}
-            onChange={(event) => onFieldChange('caption', event.target.value)}
-            rows={2}
-            className={`w-full resize-none rounded-lg border px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500 ${
-              errors.caption ? 'border-red-500' : 'border-slate-300'
-            }`}
-            placeholder="Write up to 30 words"
-          />
-          {errors.caption ? <p className="text-xs font-medium text-red-600">{errors.caption}</p> : null}
-        </label>
+        {data.variant === 'standard' ? (
+          <label className="block space-y-1">
+            <div className="flex items-center justify-between text-sm font-semibold text-slate-700">
+              <span>Subheading (Below Photo)</span>
+              <span className={`${captionWordCount > 30 ? 'text-red-600' : 'text-slate-500'}`}>{captionWordCount}/30 words</span>
+            </div>
+            <textarea
+              value={data.caption}
+              onChange={(event) => onFieldChange('caption', event.target.value)}
+              rows={2}
+              className={`w-full resize-none rounded-lg border px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500 ${
+                errors.caption ? 'border-red-500' : 'border-slate-300'
+              }`}
+              placeholder="Write up to 30 words"
+            />
+            {errors.caption ? <p className="text-xs font-medium text-red-600">{errors.caption}</p> : null}
+          </label>
+        ) : (
+          <p className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-600">
+            No subheading mode: caption is hidden from preview.
+          </p>
+        )}
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
           <p className="font-semibold text-slate-800">Fixed Page Identity</p>

@@ -4,6 +4,7 @@ import { PostPreview } from './components/PostPreview'
 import { UploadForm } from './components/UploadForm'
 
 export type ThemeName = 'light' | 'dark' | 'news'
+export type VariantName = 'standard' | 'noSubheading'
 
 export interface PostData {
   pageName: string
@@ -12,6 +13,7 @@ export interface PostData {
   caption: string
   fontSize: number
   theme: ThemeName
+  variant: VariantName
   backgroundImage?: string
   profileImage?: string
 }
@@ -33,6 +35,7 @@ const DEFAULT_POST: PostData = {
   caption: '',
   fontSize: 34,
   theme: 'light',
+  variant: 'standard',
   profileImage: FIXED_PROFILE_IMAGE,
 }
 
@@ -139,8 +142,13 @@ function App() {
     if (!postData.backgroundImage) {
       nextErrors.backgroundImage = 'Background image is required.'
     }
-    if (captionWords.length === 0) {
-      nextErrors.caption = 'News content is required.'
+
+    if (postData.variant === 'standard') {
+      if (captionWords.length === 0) {
+        nextErrors.caption = 'News content is required (subheading template).'
+      } else if (captionWords.length > 30) {
+        nextErrors.caption = 'News content must be 30 words or fewer.'
+      }
     } else if (captionWords.length > 30) {
       nextErrors.caption = 'News content must be 30 words or fewer.'
     }

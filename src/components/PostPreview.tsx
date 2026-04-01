@@ -98,11 +98,13 @@ export const PostPreview = forwardRef<HTMLDivElement, PostPreviewProps>(({ data 
             </div>
           </div>
 
-          <div className="px-5 pb-3 pt-1 sm:px-6">
-            <div className="rounded-lg bg-[#26355a] px-4 py-3 shadow-[0_10px_20px_-14px_rgba(22,32,57,0.9)]">
-              <p className={`text-base font-semibold leading-relaxed ${contentToneMap[data.theme]}`}>{contentText}</p>
+          {data.variant === 'standard' ? (
+            <div className="px-5 pb-3 pt-1 sm:px-6">
+              <div className="rounded-lg bg-[#26355a] px-4 py-3 shadow-[0_10px_20px_-14px_rgba(22,32,57,0.9)]">
+                <p className={`text-base font-semibold leading-relaxed ${contentToneMap[data.theme]}`}>{contentText}</p>
+              </div>
             </div>
-          </div>
+          ) : null}
 
           <footer className="mt-auto shrink-0 px-5 pb-6 sm:px-6 sm:pb-7">
             <div className="flex items-end justify-between gap-3">

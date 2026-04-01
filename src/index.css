@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #0f172a;
+    background-color: #f4f7fb;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .bg-app-gradient {
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.16), transparent 40%),
+      radial-gradient(circle at 82% 8%, rgba(14, 165, 233, 0.12), transparent 30%),
+      linear-gradient(180deg, #eff6ff 0%, #f8fafc 38%, #f1f5f9 100%);
+  }
+
+  .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-serif {
+    font-family: 'Merriweather', serif;
+  }
+}

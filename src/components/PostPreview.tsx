@@ -58,6 +58,71 @@ export const PostPreview = forwardRef<HTMLDivElement, PostPreviewProps>(({ data 
   const avatarFallback = (data.pageName.trim().charAt(0) || 'N').toUpperCase()
   const headingFontSize = Math.min(Math.max(24, data.fontSize), 46)
 
+  // Photo-only variant: image with footer (same size as standard template)
+  if (data.variant === 'photoOnly') {
+    return (
+      <article ref={ref} className="w-full max-w-[560px] rounded-2xl bg-transparent p-2 shadow-[0_24px_56px_-24px_rgba(11,16,31,0.45)] sm:p-3">
+        <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200/70 ${themeClassMap[data.theme]}`}>
+          <div className="absolute inset-0 bg-[linear-gradient(145deg,#fde7ef_0%,#fcefdc_52%,#ece8ff_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_84%_8%,rgba(255,255,255,0.5),transparent_36%)]" />
+          <div className="relative flex h-full min-h-0 flex-col">
+            <div className="min-h-0 flex-1 overflow-hidden">
+              {data.backgroundImage && !imageLoadFailed ? (
+                <img
+                  src={data.backgroundImage}
+                  alt="Photo"
+                  className="h-full w-full object-cover"
+                  onLoad={() => setFailedImageUrl('')}
+                  onError={() => setFailedImageUrl(data.backgroundImage || '')}
+                />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center bg-slate-100 px-4 text-center text-sm font-medium text-slate-600">
+                  <p>{imageLoadFailed ? 'Image could not be loaded from this web source.' : 'Upload photo'}</p>
+                  <p className="mt-1 text-xs text-slate-500">Try another URL or upload file directly.</p>
+                </div>
+              )}
+            </div>
+
+            <footer className="mt-auto shrink-0 px-5 pb-6 sm:px-6 sm:pb-7">
+              <div className="flex items-end justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 bg-slate-300 shadow-md">
+                    {data.profileImage && !profileLoadFailed ? (
+                      <img
+                        src={data.profileImage}
+                        alt="Page profile"
+                        className="h-full w-full object-cover"
+                        onLoad={() => setFailedProfileUrl('')}
+                        onError={() => setFailedProfileUrl(data.profileImage || '')}
+                      />
+                    ) : (
+                      <span className="text-sm font-bold text-slate-700">{avatarFallback}</span>
+                    )}
+                  </span>
+                  <div className="min-w-0">
+                    <p className={`rounded-full border border-rose-300/70 bg-white/90 px-3 py-1 text-sm font-semibold uppercase tracking-wide shadow-md ${footerToneMap[data.theme]}`}>
+                      {data.pageName}
+                    </p>
+                    <p className="mt-1 text-xs font-semibold italic leading-snug text-slate-700/90">{signatureText}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1877F2] shadow-sm">
+                    <FacebookIcon />
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4)] shadow-sm">
+                    <InstagramIcon />
+                  </span>
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </article>
+    )
+  }
+
   return (
     <article ref={ref} className="w-full max-w-[560px] rounded-2xl bg-transparent p-2 shadow-[0_24px_56px_-24px_rgba(11,16,31,0.45)] sm:p-3">
       <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200/70 ${themeClassMap[data.theme]}`}>
@@ -98,13 +163,7 @@ export const PostPreview = forwardRef<HTMLDivElement, PostPreviewProps>(({ data 
             </div>
           </div>
 
-          {data.variant === 'standard' ? (
-            <div className="px-5 pb-3 pt-1 sm:px-6">
-              <div className="rounded-lg bg-[#26355a] px-4 py-3 shadow-[0_10px_20px_-14px_rgba(22,32,57,0.9)]">
-                <p className={`text-base font-semibold leading-relaxed ${contentToneMap[data.theme]}`}>{contentText}</p>
-              </div>
-            </div>
-          ) : null}
+          {data.variant === 'noSubheading' ? null : null}
 
           <footer className="mt-auto shrink-0 px-5 pb-6 sm:px-6 sm:pb-7">
             <div className="flex items-end justify-between gap-3">

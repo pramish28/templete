@@ -150,8 +150,7 @@ export function UploadForm({
   return (
     <section className="rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-[0_22px_42px_-26px_rgba(15,23,42,0.55)] backdrop-blur sm:p-6">
       <h1 className="font-display text-2xl font-bold text-slate-900">Facebook Post Image Generator</h1>
-      <p className="mt-1 text-sm text-slate-600">Facebook size layout: heading top, photo middle, subheading below.</p>
-      <p className="mt-1 text-xs font-medium uppercase tracking-wide text-blue-700">News content limit: 30 words</p>
+      <p className="mt-1 text-sm text-slate-600">Choose between heading + photo or photo-only layouts.</p>
       <p className="mt-1 text-xs text-slate-500">You can drag an image directly from a website or paste an image URL. Download is optional.</p>
 
       <div className="mt-6 space-y-4">
@@ -173,46 +172,29 @@ export function UploadForm({
             onChange={(event) => onFieldChange('variant', event.target.value as any)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500"
           >
-            <option value="standard">Standard (heading + subheading)</option>
-            <option value="noSubheading">No subheading (below photo removed)</option>
+            <option value="noSubheading">Heading + Photo Only (no subheading)</option>
+            <option value="photoOnly">Photo Only (image only, no heading/subheading)</option>
           </select>
         </label>
 
-        <label className="block space-y-1">
-          <span className="text-sm font-semibold text-slate-700">News Heading (Top)</span>
-          <textarea
-            value={data.heading}
-            onChange={(event) => onFieldChange('heading', event.target.value)}
-            rows={3}
-            className={`w-full resize-none rounded-lg border px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500 ${
-              errors.heading ? 'border-red-500' : 'border-slate-300'
-            }`}
-            placeholder="Write your news heading"
-          />
-          {errors.heading ? <p className="text-xs font-medium text-red-600">{errors.heading}</p> : null}
-        </label>
-
-        {data.variant === 'standard' ? (
-          <label className="block space-y-1">
-            <div className="flex items-center justify-between text-sm font-semibold text-slate-700">
-              <span>Subheading (Below Photo)</span>
-              <span className={`${captionWordCount > 30 ? 'text-red-600' : 'text-slate-500'}`}>{captionWordCount}/30 words</span>
-            </div>
-            <textarea
-              value={data.caption}
-              onChange={(event) => onFieldChange('caption', event.target.value)}
-              rows={2}
-              className={`w-full resize-none rounded-lg border px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500 ${
-                errors.caption ? 'border-red-500' : 'border-slate-300'
-              }`}
-              placeholder="Write up to 30 words"
-            />
-            {errors.caption ? <p className="text-xs font-medium text-red-600">{errors.caption}</p> : null}
-          </label>
-        ) : (
+        {data.variant === 'photoOnly' ? (
           <p className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-600">
-            No subheading mode: caption is hidden from preview.
+            Photo Only mode: Heading is not needed for this template.
           </p>
+        ) : (
+          <label className="block space-y-1">
+            <span className="text-sm font-semibold text-slate-700">News Heading (Top)</span>
+            <textarea
+              value={data.heading}
+              onChange={(event) => onFieldChange('heading', event.target.value)}
+              rows={3}
+              className={`w-full resize-none rounded-lg border px-3 py-2 outline-none transition focus:ring-2 focus:ring-blue-500 ${
+                errors.heading ? 'border-red-500' : 'border-slate-300'
+              }`}
+              placeholder="Write your news heading"
+            />
+            {errors.heading ? <p className="text-xs font-medium text-red-600">{errors.heading}</p> : null}
+          </label>
         )}
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">

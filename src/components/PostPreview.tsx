@@ -17,12 +17,6 @@ const headingToneMap: Record<PostData['theme'], string> = {
   news: 'text-white',
 }
 
-const contentToneMap: Record<PostData['theme'], string> = {
-  light: 'text-white',
-  dark: 'text-white',
-  news: 'text-white',
-}
-
 const footerToneMap: Record<PostData['theme'], string> = {
   light: 'text-slate-900',
   dark: 'text-slate-900',
@@ -46,14 +40,11 @@ function InstagramIcon() {
 }
 
 export const PostPreview = forwardRef<HTMLDivElement, PostPreviewProps>(({ data }, ref) => {
-  const wordList = data.caption.trim().split(/\s+/).filter(Boolean)
-  const limitedContent = wordList.slice(0, 30).join(' ')
   const [failedImageUrl, setFailedImageUrl] = useState('')
   const [failedProfileUrl, setFailedProfileUrl] = useState('')
   const imageLoadFailed = Boolean(data.backgroundImage && failedImageUrl === data.backgroundImage)
   const profileLoadFailed = Boolean(data.profileImage && failedProfileUrl === data.profileImage)
   const headingText = data.heading.trim() || 'News heading will appear here'
-  const contentText = limitedContent || 'News content will appear here'
   const signatureText = data.signature.trim() || 'Truth. Fact. Awareness.'
   const avatarFallback = (data.pageName.trim().charAt(0) || 'N').toUpperCase()
   const headingFontSize = Math.min(Math.max(24, data.fontSize), 46)
